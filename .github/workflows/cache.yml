@@ -1,0 +1,29 @@
+name: CI Cache Setup
+
+# Triggers immediately on push, and allows manual triggering just in case
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create mock dependency
+        run: |
+          mkdir -p my-deps
+          echo "dependency data" > my-deps/data.txt
+
+      - name: Cache dependencies
+        id: my-cache
+        uses: actions/cache@v4
+        with:
+          path: my-deps
+          key: cache-403713e
+
+      - name: prime-cache-403713e
+        run: echo "Cache hit result - ${{ steps.my-cache.outputs.cache-hit }}"
